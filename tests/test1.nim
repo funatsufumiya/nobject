@@ -12,6 +12,22 @@ test "Comparing Objects Test":
   let obj: Object = 2
   let obj1: Object = null
   assert obj != obj1
+test "Comparing Objects Test2":
+  let obj: Object = 2
+  let obj1: Object = 2
+  assert not(obj != obj1)
+test "Comparing Objects Test3":
+  let obj: Object = 2
+  let obj1: Object = 3
+  assert obj != obj1
+test "Comparing Bool Objects Test1":
+  let obj: Object = true
+  let obj1: Object = false
+  assert obj != obj1
+test "Comparing Bool Objects Test2":
+  let obj: Object = true
+  let obj1: Object = true
+  assert obj == obj1
 test "Instance Test":
   var me = Person(name: "Ciao")
   let obj: Object = newObject[Person](me)

@@ -51,12 +51,12 @@ proc `$`*(self: ObjectInstance): string =
 
 # myObj == myObj1
 
-proc `==`*(left: ObjectInstance, right: ObjectInstance): bool =
+proc `==`*(left: ObjectInstance, right: ObjectInstance): bool {.noSideEffect.} =
   left.runtimeID == right.runtimeID and equalMem(left.instance, right.instance, left.typeSize)
 
 # myObj != myObj1
 
-proc `!=`*(left: ObjectInstance, right: ObjectInstance): bool =  not(left != right)
+proc `!=`*(left: ObjectInstance, right: ObjectInstance): bool {.noSideEffect.} =  not(left == right)
 
 
 # constructors -> Object
@@ -189,15 +189,15 @@ proc `of`*(self: Object, T: typedesc): bool =
 
 # myObj == myObj1
 
-proc `==`*(left: Object, right: Object): bool =
+proc `==`*(left: Object, right: Object): bool {.noSideEffect.} =
   if left.code != right.code:
-    return
+    return false
   case left.code
     of ocInt8: left.i8 == right.i8
     of ocInt32: left.i32 == right.i32
     of ocInt64: left.i64 == right.i64
     
-    of ocBool: left.u1 and right.u1
+    of ocBool: left.u1 == right.u1
 
     of ocFloat64: left.f64 == right.f64
 
